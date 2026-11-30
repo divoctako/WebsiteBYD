@@ -57,8 +57,16 @@ nav :is(a, select):focus-visible { outline: 2px solid currentColor; outline-offs
 }
 
 header:has(> .bar) { background-color: #fff; }
-.bar nav a { background-color: #fff; color: #590732; }
-.bar nav [aria-current] { background-color: #fff; color: #590732; box-shadow: inset 0 -2px #590732; }
+@supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+  header:has(> .bar) {
+    background-color: rgba(255, 255, 255, .82);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+}
+.bar nav { --nav-surface: rgba(255, 255, 255, .55); }
+.bar nav a { background-color: transparent; color: #590732; }
+.bar nav :is(a, select)[aria-current] { background-color: #f3e6ec; color: #590732; }
 .bar .pill { background-color: #590732; color: #fff; }
 
 @media (min-width: 961px) { .bar nav a.mobile-section { display:none; } }
