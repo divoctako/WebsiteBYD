@@ -208,3 +208,28 @@ html:has(.brand-intro[open]) :is(.album-offer,.album-nav) {
 @media (max-width: 700px) {
   .album h1 { position: static; transform: none; }
 }
+
+nav:has(.model-picker) { align-items: center; }
+nav a.promo-tab, nav select.model-picker {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 34px;
+  border: 1px solid #740d47;
+  border-radius: 9px;
+  padding: 0 11px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+nav a.promo-tab { background: #740d47; color: white; }
+nav select.model-picker {
+  width: 118px;
+  flex-shrink: 0;
+  background-color: #fff3f8;
+  color: #640638;
+  cursor: pointer;
+}
+.album-head nav { position: relative; z-index: 2; gap: 6px; }
+.bar nav .promo-tab { display: inline-flex; }
