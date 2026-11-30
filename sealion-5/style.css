@@ -156,3 +156,7 @@ nav select.model-picker {
 }
 .album-head nav { position: relative; z-index: 2; gap: 6px; }
 .bar nav .promo-tab { display: inline-flex; }
+
+.exterior-scene { display:block; width:min(100%, 840px); height:auto; margin:24px auto; border-radius:12px; }
+
+.hero .vehicle-type { margin:0 0 4px; font-size:clamp(16px, 1.5vw, 22px); font-weight:600; color:var(--wine); }

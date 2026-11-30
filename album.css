@@ -233,3 +233,7 @@ nav select.model-picker {
 }
 .album-head nav { position: relative; z-index: 2; gap: 6px; }
 .bar nav .promo-tab { display: inline-flex; }
+
+@media (max-width: 600px) {
+  .album-offer #album-benefits, .album-offer .offer-model span { display: none; }
+}
