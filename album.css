@@ -203,3 +203,8 @@ html:has(.brand-intro[open]) :is(.album-offer,.album-nav) {
   .offer-more {margin-top:6px;padding:6px 12px;font-size:12px}
   .promo-full__body {padding:24px 18px 18px}
 }
+
+.album-head nav { display: flex; gap: clamp(12px, 2vw, 30px); }
+@media (max-width: 700px) {
+  .album h1 { position: static; transform: none; }
+}

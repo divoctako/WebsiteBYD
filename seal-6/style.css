@@ -123,3 +123,11 @@ body:has(:is(#adas, #specs, #contact):target) .brand-intro { display: none; }
   from { opacity: .55; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.bar nav { gap: clamp(12px, 1.8vw, 32px); white-space: nowrap; }
+@media (max-width: 960px) {
+  .bar { height: auto; min-height: var(--bar-height); flex-wrap: wrap; gap: 0; padding-block: 6px; }
+  .bar .pill { margin-left: auto; }
+  .bar nav { order: 1; width: 100%; overflow-x: auto; gap: 18px; padding-block: 4px; }
+  .bar nav .site-tab { display: block; }
+}
