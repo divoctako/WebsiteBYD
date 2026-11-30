@@ -1,0 +1,125 @@
+:root { --bar-width: min(1160px, 90%); --bar-height: 64px; --logo-width: 146px; }
+@media (max-width: 720px) { :root { --bar-height: 56px; --logo-width: 109px; } }
+:root{--wine:#590734;--ink:#201d20;--muted:#655f65;--wash:#f7f6f7;--display:Michroma,"IBM Plex Sans Thai",sans-serif;font-family:"IBM Plex Sans Thai",sans-serif;color:var(--ink)}*{box-sizing:border-box}body,h1,h2,p,figure,dl,dd{margin:0}a{color:var(--wine)}header{position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(14px);border-bottom:1px solid #eae7e9;z-index:3}.bar,.wrap{width:var(--bar-width);margin:auto}.bar{height:var(--bar-height);display:flex;align-items:center;gap:36px}.bar img{width:var(--logo-width);display:block}.bar nav{margin-left:auto;display:flex;gap:32px}.bar a{text-decoration:none;font-size:15px;color:var(--ink)}.bar .pill{background:var(--wine);color:white;padding:7px 21px;border-radius:32px}.hero{text-align:center;padding:48px 5% 38px}.kicker,.model{color:var(--wine);font:600 14px "IBM Plex Sans Thai",sans-serif;letter-spacing:.13em}.hero .kicker{font:400 19px var(--display);letter-spacing:.21em}.hero h1{font:400 clamp(48px,8.1vw,124px)/1.25 var(--display);letter-spacing:-.065em}.hero em{font-style:normal;color:var(--wine)}.tag{font:400 clamp(16px,1.55vw,24px) var(--display);color:#59555a;letter-spacing:.02em}.hero>img{width:min(670px,82%);margin:16px auto 13px;display:block;filter:drop-shadow(0 13px 8px #30223720)}.model{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:14px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:25px 0}.hero .stats{max-width:810px;margin:auto}.stats div{display:flex;flex-direction:column-reverse;align-items:center;border-left:1px solid #dedade}.stats div:nth-child(3n+1){border:0}.stats dd{font:400 clamp(23px,2.35vw,37px) var(--display);letter-spacing:-.055em}.stats small{font:500 .52em "IBM Plex Sans Thai",sans-serif;letter-spacing:0}.stats dt,.note{font-size:14px;color:var(--muted)}.light{background:var(--wash)}section.wrap,.light>.wrap,footer.wrap{padding-block:84px}.light:first-of-type>.wrap{padding-top:54px}h2{font:600 clamp(34px,4vw,64px)/1.25 "IBM Plex Sans Thai",sans-serif;letter-spacing:-.035em;margin:8px 0 25px}h3{font-size:24px;margin:20px 0 12px}.highlights,.gallery,.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.highlights a{position:relative;min-height:300px;overflow:hidden;border-radius:22px;background:#393941;color:white}.highlights img,.gallery img{width:100%;height:100%;display:block;object-fit:cover}.highlights img{position:absolute}.highlights span{position:absolute;inset:auto 0 0;padding:48px 24px 22px;background:linear-gradient(transparent,#101018ca);font:400 17px var(--display)}.copy{max-width:740px;line-height:1.75;font-size:19px;margin-bottom:38px}.note{margin:25px 0 0;line-height:1.7}.gallery figure{background:white;border:1px solid #eee9ed;border-radius:22px;overflow:hidden}.gallery img{height:210px;background:var(--wash)}.gallery figure:first-child img[src*="car-front"]{object-fit:contain;padding:12px}.gallery figcaption{padding:18px 22px;font-size:17px}.assist,.branches{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}.assist img{width:100%;height:auto;border-radius:22px}.assist{align-items:start}summary{cursor:pointer;font-weight:600;padding:12px 0}details{border-bottom:1px solid #d7d4d6;padding-bottom:5px}.paint{text-align:center}.paint img{width:min(720px,90%);aspect-ratio:2.2;object-fit:contain}.swatches{display:flex;gap:13px;justify-content:center;margin:18px 0}.swatches button{width:32px;height:32px;border:3px solid white;box-shadow:0 0 0 1px #b6b1b5;border-radius:50%;background:var(--paint);cursor:pointer}.swatches button[aria-pressed=true]{outline:2px solid var(--wine);outline-offset:2px}.tablebox{overflow:auto}table{width:100%;border-collapse:collapse;margin:18px 0;text-align:left}td,th{padding:10px;border-bottom:1px solid #ddd}thead{color:var(--wine)}.only-diff .same,.only-diff details:not(:has(.diff)){display:none}.branches article{border-top:2px solid var(--wine)}.branches ul{padding-left:20px}.wrap,.light,footer{scroll-margin-top:62px}
+@media(max-width:720px){.bar{gap:16px}.bar nav{gap:10px}.bar nav a{display:none}.bar nav a:last-child{display:block}.bar .pill{padding:6px 15px}.hero{padding:40px 4% 32px}.hero h1{font-size:9.2vw}.hero>img{width:96%;margin:24px auto}.hero .kicker{font-size:14px}.stats{gap:16px 0}.stats dd{font-size:21px}.stats dt{font-size:12px;padding:0 4px;text-align:center}.model{font-size:11px}.wrap{width:90%}section.wrap,.light>.wrap,footer.wrap{padding-block:48px}.highlights,.gallery,.branches,.assist{grid-template-columns:1fr}.highlights a{min-height:225px}.gallery img{height:225px}.tablebox table{min-width:575px}.copy{font-size:17px}}
+
+/* Scroll motion is an enhancement to the static layout. */
+.exterior-stage { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero { overflow: clip; }
+  .hero :is(.kicker, h1, .tag) { opacity: var(--title-opacity, 1); }
+  .hero > img { transform: translateY(var(--car-offset, 0px)); }
+  .hero :is(.stats, .model) { position: relative; background: white; }
+  .highlights a.awaiting { opacity: 0; transform: translateY(16px); }
+  .highlights a.revealed {
+    transition: opacity .48s ease-out, transform .48s ease-out;
+    transition-delay: var(--delay, 0ms);
+  }
+  .highlights a:focus-visible { opacity: 1; transform: none; transition: none; }
+}
+@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+  .exterior-story {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: clamp(28px, 5vw, 80px);
+    align-items: start;
+  }
+  .exterior-stage {
+    display: block;
+    position: sticky;
+    top: max(76px, 18vh);
+    height: min(59vh, 520px);
+    overflow: hidden;
+    border-radius: 26px;
+    background: white;
+  }
+  .exterior-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity .38s ease;
+  }
+  .exterior-stage img:first-child { padding: 8%; }
+  .exterior-stage img.current { opacity: 1; }
+  .exterior-story > .gallery { display: block; }
+  .exterior-story figure {
+    display: grid;
+    align-items: center;
+    min-height: max(185px, 42vh);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #ddd7db;
+    border-radius: 0;
+  }
+  .exterior-story figure > img { display: none; }
+  .exterior-story figcaption {
+    padding: 0;
+    font-size: clamp(20px, 2.1vw, 30px);
+    color: var(--muted);
+    transition: color .3s;
+  }
+  .exterior-story figure.current figcaption { color: var(--wine); }
+}
+
+.brand-intro { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .brand-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    background: #590732;
+    animation: intro-iris 2.2s both;
+  }
+  .brand-intro img {
+    width: clamp(190px, 34vw, 440px);
+    height: auto;
+    filter: brightness(0) invert(1);
+  }
+}
+@keyframes intro-iris {
+  0%, 37% {
+    clip-path: circle(72% at center);
+    animation-timing-function: cubic-bezier(.62, 0, .25, 1);
+  }
+  100% { clip-path: circle(0% at center); visibility: hidden; }
+}
+.cabin-view {
+  margin: 28px 0;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.cabin-view img { display: block; width: 100%; aspect-ratio: 2.2; object-fit: cover; }
+.paint-stage { display: grid; width: min(720px, 90%); margin: auto; }
+.paint-stage img { grid-area: 1 / 1; width: 100%; opacity: 0; }
+.paint-stage img.selected { opacity: 1; }
+@media (max-width: 720px) {
+  .cabin-view img { aspect-ratio: 1.35; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cabin-view img { transform: scale(var(--cabin-scale, 1)); }
+  .paint-stage img { transition: opacity .52s ease-in-out; }
+  .paint.entering { animation: paint-arrives .55s ease-out both; }
+}
+@keyframes paint-arrives {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Keep anchor destinations and all reading controls immediately visible. */
+body:has(:is(#adas, #specs, #contact):target) .brand-intro { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .heading-arrived { animation: reading-heading-in .48s ease-out; }
+  :is(#adas, #specs, #contact):target .heading-arrived { animation: none; }
+}
+@keyframes reading-heading-in {
+  from { opacity: .55; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
