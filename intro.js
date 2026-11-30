@@ -24,7 +24,7 @@
   // The album is parsed after this script, so these are looked up lazily (once they exist).
   let album;     // .album: carries --intro-reveal, which fades the price card and arrows in during the fly-through
   let rail;      // .album-scroll: scaled with --arrival-scale (set on it, not on <html>, so only it restyles)
-  let target;    // {y, width} of the front cover, measured once instead of every frame
+  let target;    // Freeze the cover geometry only once the fly-through starts.
   let flyFrom;   // SVG scale when the fly-through starts (from then on it is a CSS transform)
   const START_SCALE = .78;
 
@@ -46,13 +46,13 @@
   function remeasure() { target = undefined; size = undefined; }
 
   /** front cover centre and width at START_SCALE; the scale origin sits on the cover centre, so y stays put */
-  function measure(scale) {
+  function measure(scale, freeze) {
     rail ??= document.querySelector('.album-scroll');
     if (rail && !rail.style.willChange) rail.style.willChange = 'transform';
-    if (target) return target;
+    if (freeze && target) return target;
     const cover = document.querySelector('.album-cover[tabindex="0"]')?.getBoundingClientRect();
     if (!cover || !cover.width) return null;
-    target = { y: cover.top + cover.height / 2, width: cover.width / scale * START_SCALE };
+    target = { y: cover.top + window.scrollY + cover.height / 2, width: cover.width / scale * START_SCALE };
     return target;
   }
 
@@ -67,6 +67,7 @@
   function draw(now) {
     frame = requestAnimationFrame(draw);
     start ??= now;
+    if (window.scrollY) window.scrollTo({ top: 0, behavior: 'instant' });
     const elapsed = now - start;
     if (elapsed >= duration) return finish();
     if (!size) {
@@ -81,7 +82,7 @@
     const arrival = smooth((elapsed - hold - approach - preview) / (fly + landing));
     const dissolve = smooth((flight - .12) / .64);
     const arrivalScale = START_SCALE + (1 - START_SCALE) * arrival;
-    const cover = measure(arrivalScale);
+    const cover = measure(arrivalScale, Boolean(flyFrom));
     const fade = 1 - smooth((flight - .48) / .48);
     scene.style.opacity = String(fade);
     rimLayer.style.opacity = String((1 - dissolve) * fade);
@@ -127,6 +128,21 @@
   reduced.addEventListener('change', finish);
   window.addEventListener('pagehide', finish);
   window.addEventListener('resize', remeasure);
-  timeout = setTimeout(finish, duration + 350);
-  draw(performance.now()); // first frame right away, so the logo never shows without its viewBox
+
+  // Paint the centered wordmark immediately, then start the clock after the album is laid out.
+  draw(performance.now());
+  cancelAnimationFrame(frame);
+  start = undefined;
+  function begin() {
+    if (!intro.open) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    remeasure();
+    timeout = setTimeout(finish, duration + 350);
+    frame = requestAnimationFrame(draw);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', begin, { once: true });
+  } else {
+    begin();
+  }
 })();
