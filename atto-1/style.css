@@ -75,7 +75,7 @@
     place-items: center;
     pointer-events: none;
     background: #590732;
-    animation: intro-iris 2.2s both;
+    animation: intro-iris 0.9s both;
   }
   .brand-intro img {
     width: clamp(190px, 34vw, 440px);
@@ -84,7 +84,7 @@
   }
 }
 @keyframes intro-iris {
-  0%, 37% {
+  0%, 20% {
     clip-path: circle(72% at center);
     animation-timing-function: cubic-bezier(.62, 0, .25, 1);
   }

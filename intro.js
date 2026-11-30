@@ -56,8 +56,8 @@
     return target;
   }
 
-  const hold = 700, approach = 1250, preview = 300, fly = 1500;
-  const landing = 450;
+  const hold = 180, approach = 540, preview = 80, fly = 640;
+  const landing = 160;
   const duration = hold + approach + preview + fly + landing;
   function smooth(value) {
     const t = Math.max(0, Math.min(1, value));
@@ -119,7 +119,7 @@
       const zoom = `scale(${(scale / flyFrom).toFixed(4)})`;
       for (const layer of layers) layer.style.transform = zoom;
     }
-    windowPane.style.opacity = String(1 - smooth((elapsed - hold - 280) / 780));
+    windowPane.style.opacity = String(1 - smooth((elapsed - hold - approach * .22) / (approach * .62)));
   }
 
   intro.showModal();
