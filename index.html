@@ -6,6 +6,17 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#ffffff">
   <title>โปรโมชัน BYD ทุกรุ่น | BYD PI-R Motor</title>
+  <script>
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      const previousRestoration = history.scrollRestoration;
+      history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);
+      window.addEventListener('pageshow', () => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        history.scrollRestoration = previousRestoration;
+      }, { once: true });
+    }
+  </script>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="icon" href="assets/logo.webp">
   <link rel="stylesheet" href="styles.css">
