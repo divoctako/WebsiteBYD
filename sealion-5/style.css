@@ -160,3 +160,22 @@ nav select.model-picker {
 .exterior-scene { display:block; width:min(100%, 840px); height:auto; margin:24px auto; border-radius:12px; }
 
 .hero .vehicle-type { margin:0 0 4px; font-size:clamp(16px, 1.5vw, 22px); font-weight:600; color:var(--wine); }
+
+.highlights :is(.scene-card, .vehicle-card) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #20242a;
+}
+.highlights :is(.scene-card, .vehicle-card) img {
+  position: static;
+  align-self: center;
+  height: auto;
+  object-fit: contain;
+}
+.highlights :is(.scene-card, .vehicle-card) span {
+  position: static;
+  padding: 12px 24px 20px;
+  background: #20242a;
+}
+.highlights .vehicle-card { background: #edf0f3; }
+#adas .assist > img { height: auto; object-fit: contain; background: #edf0f3; }
