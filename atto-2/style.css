@@ -160,3 +160,6 @@ nav select.model-picker {
 .bar nav .promo-tab { display: inline-flex; }
 
 .hero .vehicle-type { margin:0 0 4px; font-size:clamp(16px, 1.5vw, 22px); font-weight:600; color:var(--wine); }
+
+#colors .paint-stage { width: min(840px, 100%); }
+#colors .paint-stage img { aspect-ratio: 1.9; }
