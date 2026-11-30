@@ -77,7 +77,7 @@ header:has(> .bar) { background-color: #fff; }
 nav button.model-picker { align-items:center; text-align:left; }
 .model-links {
   position:fixed; inset:auto; margin:0; padding:6px; box-sizing:border-box;
-  overflow:auto; overscroll-behavior:contain;
+  overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
   border:1px solid #dfd6db; border-radius:12px; background:#fff; color:#42102b;
   box-shadow:0 10px 32px #210b182b;
   font:500 15px/1.4 "IBM Plex Sans Thai", sans-serif;
@@ -87,7 +87,9 @@ nav button.model-picker { align-items:center; text-align:left; }
   .model-links { background:rgb(255 255 255 / 86%); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
   .model-links.dark { background:rgb(24 24 28 / 88%); }
 }
-nav.model-links a { display:block; padding:9px 12px; border-radius:7px; color:inherit; background:transparent; font:inherit; text-decoration:none; }
+nav.model-links:not(:popover-open) { display:none; }
+nav.model-links:popover-open { display:block; }
+nav.model-links a { display:block; white-space:nowrap; text-align:left; padding:9px 12px; border-radius:7px; color:inherit; background:transparent; font:inherit; text-decoration:none; }
 nav.model-links a:is(:hover,:focus-visible) { background:#f3e6ec; color:#590732; }
 nav.model-links.dark a:is(:hover,:focus-visible) { background:#ffffff24; color:white; }
 @media (prefers-reduced-motion:no-preference) {
