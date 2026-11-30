@@ -177,3 +177,6 @@ nav select.model-picker {
 .bar nav .promo-tab { display: inline-flex; }
 
 .hero .vehicle-type { margin:0 0 4px; font-size:clamp(16px, 1.5vw, 22px); font-weight:600; color:var(--wine); }
+
+#colors .paint-stage { width: min(840px, 100%); overflow: hidden; }
+#colors .paint-stage img { transform: scale(1.78) translateX(3%); }

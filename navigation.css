@@ -60,3 +60,8 @@ header:has(> .bar) { background-color: #faf7f4; }
 .bar nav a { color: #590732; }
 .bar nav [aria-current] { background-color: #f3e6ec; color: #590732; }
 .bar .pill { background-color: #590732; color: #fff; }
+
+@media (min-width: 961px) { .bar nav a.mobile-section { display:none; } }
+@media (max-width: 960px) {
+  main > section[id], footer[id] { scroll-margin-top: var(--model-header-height, 92px); }
+}
