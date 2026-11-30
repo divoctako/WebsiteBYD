@@ -56,8 +56,8 @@
     return target;
   }
 
-  const hold = 180, approach = 540, preview = 80, fly = 640;
-  const landing = 160;
+  const hold = 280, approach = 840, preview = 130, fly = 1000;
+  const landing = 250;
   const duration = hold + approach + preview + fly + landing;
   function smooth(value) {
     const t = Math.max(0, Math.min(1, value));
