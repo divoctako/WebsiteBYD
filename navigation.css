@@ -1,7 +1,7 @@
 .album-head nav, .bar nav {
   --nav-ink: #590732;
   --nav-line: #e7dce2;
-  --nav-surface: #faf7f4;
+  --nav-surface: #fff;
   --nav-hover: #f3e6ec;
   display: flex;
   align-items: center;
@@ -56,7 +56,7 @@ nav :is(a, select):focus-visible { outline: 2px solid currentColor; outline-offs
   .bar nav select + a { margin-inline-start: 3px; }
 }
 
-header:has(> .bar) { background-color: #faf7f4; }
+header:has(> .bar) { background-color: #fff; }
 .bar nav a { color: #590732; }
 .bar nav [aria-current] { background-color: #f3e6ec; color: #590732; }
 .bar .pill { background-color: #590732; color: #fff; }
