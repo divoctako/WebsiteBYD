@@ -32,8 +32,8 @@
   <link rel="icon" href="assets/logo.webp">
   <link rel="stylesheet" href="styles.css">
   <script defer src="promotion-data.js"></script>
-  <link rel="stylesheet" href="album.css?v=b9e2109b"><link rel="stylesheet" href="navigation.css?v=8fb32862">
-  <script defer src="main.js?v=53401cd0"></script><script defer src="offer-sync.js?v=2"></script>
+  <link rel="stylesheet" href="album.css?v=3042f980"><link rel="stylesheet" href="navigation.css?v=8fb32862">
+  <script defer src="main.js?v=46c282b3"></script><script defer src="offer-sync.js?v=2"></script>
 </head>
 <body id="top">
   <dialog class="brand-intro" aria-label="เข้าสู่หน้าโปรโมชัน PI-R Motor">
@@ -119,9 +119,9 @@
     <a href="#top">กลับด้านบน</a>
   </footer>
 
-  <dialog class="promo-full" id="promo-full" aria-labelledby="promo-full-title">
-    <div class="promo-full__body">
-      <button class="promo-full__close" type="button" data-full-close aria-label="ปิด">×</button>
+  <dialog class="promo-full glass-dialog" id="promo-full" aria-labelledby="promo-full-title">
+    <div class="glass-dialog__body">
+      <button class="glass-dialog__close" type="button" data-dialog-close aria-label="ปิด">×</button>
       <p class="promo-full__model" id="promo-full-model"></p>
       <h2 id="promo-full-title"></h2>
       <h3>ราคาแต่ละรุ่นย่อย</h3>
@@ -136,17 +136,11 @@
     </div>
   </dialog>
 
-  <dialog id="contact-dialog" aria-labelledby="contact-title">
-    <div class="dialog-body">
-      <form method="dialog"><button class="close" aria-label="ปิด">×</button></form>
-      <p class="overline">BYD PI-R MOTOR</p>
+  <dialog class="glass-dialog" id="contact-dialog" aria-labelledby="contact-title">
+    <div class="glass-dialog__body">
+      <button class="glass-dialog__close" type="button" data-dialog-close aria-label="ปิด">×</button>
+      <p class="promo-full__model">BYD PI-R MOTOR</p>
       <h2 id="contact-title">ช่องทางติดต่อ</h2>
-      <div class="message" id="message-block" hidden>
-        <label for="line-message">ข้อความสำหรับส่งใน LINE</label>
-        <textarea id="line-message" readonly rows="2"></textarea>
-        <button class="button button-outline button-compact" type="button" id="copy-message">คัดลอกข้อความ</button>
-        <p class="copy-feedback" id="copy-feedback" role="status"></p>
-      </div>
       <div class="branch">
         <h3>ขอนแก่น</h3>
         <a class="button" href="https://lin.ee/sQIsasb" target="_blank" rel="noopener">เปิด LINE ขอนแก่น</a>

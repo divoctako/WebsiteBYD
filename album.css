@@ -147,7 +147,7 @@ html:has(.brand-intro[open]) :is(.album-offer,.album-nav) {
 .offer-more:focus-visible {outline:2px solid #590732;outline-offset:3px}
 
 /* full promotion panel: the same liquid glass, larger */
-.promo-full {
+.glass-dialog {
   width:min(520px,92vw);max-width:none;max-height:min(86svh,780px);padding:0;overflow:auto;overscroll-behavior:contain;
   background:rgb(255 255 255 / 60%);
   border:2px solid rgba(255,255,255,.2);
@@ -157,14 +157,14 @@ html:has(.brand-intro[open]) :is(.album-offer,.album-nav) {
   color:#211d22;
   box-shadow:0 8px 28px rgb(32 24 32 / 16%);
 }
-.promo-full::backdrop {background:transparent;backdrop-filter:none}
-.promo-full__body {position:relative;padding:28px 26px 24px}
-.promo-full__close {
+.glass-dialog::backdrop {background:transparent;backdrop-filter:none}
+.glass-dialog__body {position:relative;padding:28px 26px 24px}
+.glass-dialog__close {
   position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;
   border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:inherit;font-size:24px;line-height:1;cursor:pointer;
 }
 .promo-full__model {font-size:14px;color:#352a33;padding-right:48px}
-.promo-full h2 {margin:4px 0 18px;font:600 clamp(24px,5vw,32px)/1.25 'IBM Plex Sans Thai',sans-serif;letter-spacing:-.02em;color:inherit}
+.glass-dialog h2 {margin:4px 0 18px;font:600 clamp(24px,5vw,32px)/1.25 'IBM Plex Sans Thai',sans-serif;letter-spacing:-.02em;color:inherit}
 .promo-full h3 {margin:18px 0 8px;font:600 12px/1.4 'IBM Plex Sans Thai',sans-serif;letter-spacing:.12em;color:#101010}
 .promo-full ul {margin:0;padding:0;list-style:none}
 .promo-full__trims li {
@@ -185,10 +185,10 @@ html:has(.brand-intro[open]) :is(.album-offer,.album-nav) {
 .promo-full__actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .promo-full__actions .button {flex:1 1 180px}
 .promo-full .button-glass {background:rgba(255,255,255,.12);color:inherit;border-color:rgba(255,255,255,.32)}
-.promo-full [hidden] {display:none}
+.glass-dialog [hidden] {display:none}
 @media (max-width:600px) {
   .offer-more {margin-top:6px;padding:6px 12px;font-size:12px}
-  .promo-full__body {padding:24px 18px 18px}
+  .glass-dialog__body {padding:24px 18px 18px}
 }
 
 .album-head nav { display: flex; gap: clamp(12px, 2vw, 30px); }
@@ -255,7 +255,7 @@ nav select.model-picker {
   --glass-tint: 255 255 255;
   --glass-ink: #fff;
 }
-#top :is(.button, .promo-tab, .model-picker, .album-nav button, .offer-more, [data-filter], .promo-full__close, .close) {
+#top :is(.button, .promo-tab, .model-picker, .album-nav button, .offer-more, [data-filter], .glass-dialog__close, .close) {
   background-color: rgb(var(--glass-tint) / 10%);
   color: var(--glass-ink);
   border: 2px solid rgb(var(--glass-tint) / 20%);
@@ -271,30 +271,30 @@ nav select.model-picker {
 }
 /* Keep the glass in place while the backdrop and panel fade together. */
 @media (prefers-reduced-motion: no-preference) {
-  #promo-full, #promo-full::backdrop {
+  .glass-dialog, .glass-dialog::backdrop {
     opacity: 0;
     transition: opacity 200ms ease-out;
   }
-  #promo-full.is-visible, #promo-full.is-visible::backdrop {
+  .glass-dialog.is-visible, .glass-dialog.is-visible::backdrop {
     opacity: 1;
     transition-duration: 300ms;
   }
-  #promo-full .promo-full__body {
+  .glass-dialog .glass-dialog__body {
     transform: translateY(var(--offer-offset, 8px));
     transition: transform 260ms cubic-bezier(.2,.8,.2,1);
   }
-  #promo-full.is-visible .promo-full__body { transform: none; }
+  .glass-dialog.is-visible .glass-dialog__body { transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #top :is(.button, .promo-tab, .model-picker, .album-nav button, .offer-more, [data-filter], .promo-full__close, .close) {
+  #top :is(.button, .promo-tab, .model-picker, .album-nav button, .offer-more, [data-filter], .glass-dialog__close, .close) {
     transition: translate .25s ease, scale .25s ease, background-color .25s ease;
   }
   @media (hover: hover) {
-    #top :is(.button, .promo-tab, .model-picker, .album-nav button, .offer-more, [data-filter], .promo-full__close, .close):hover {
+    #top :is(.button, .promo-tab, .model-picker, .album-nav button, .offer-more, [data-filter], .glass-dialog__close, .close):hover {
       translate: 0 -3px;
     }
   }
-  #top :is(.button, .promo-tab, .model-picker, .album-nav button, .offer-more, [data-filter], .promo-full__close, .close):active {
+  #top :is(.button, .promo-tab, .model-picker, .album-nav button, .offer-more, [data-filter], .glass-dialog__close, .close):active {
     translate: 0;
     scale: .94;
   }
@@ -370,7 +370,7 @@ html:has(.home-header) { scroll-padding-top:80px; }
   background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23977f8d' stroke-width='1.7'/%3E%3C/svg%3E") right 10px center/12px no-repeat;
   cursor:pointer;
 }
-.home-header .home-contact { background:var(--wine,#590734); color:#fff; }
+.home-header .home-contact { background:var(--wine,#590734); color:#fff; border-color:transparent; }
 #top:has(.home-header) .model-links { border:0; }
 .home-header + main .album h1 { position:static; transform:none; }
 @media (max-width:600px) {
@@ -380,3 +380,5 @@ html:has(.home-header) { scroll-padding-top:80px; }
   .home-header .home-contact { grid-area:1 / 2; }
   .home-header :is(.home-contact, .model-picker) { min-height:36px; }
 }
+
+#contact-dialog .branch { border-color:rgb(89 7 50 / 18%); }

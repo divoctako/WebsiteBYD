@@ -2,7 +2,6 @@ const grid = document.querySelector('#model-grid');
 const template = document.querySelector('#model-card');
 const full = document.querySelector('#promo-full');
 const contact = document.querySelector('#contact-dialog');
-const message = document.querySelector('#line-message');
 const revealOnScroll = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -50,28 +49,11 @@ document.addEventListener('click', event => {
     openFull(models.find(item => item.id === button.dataset.details), button.closest('.model-card'));
   }
   if (button.classList.contains('offer-more') && active >= 0) openFull(models[active], offer);
-  if (button.hasAttribute('data-full-close')) closeFull();
+  if (button.hasAttribute('data-dialog-close')) closeGlassDialog(button.closest('dialog'));
   if (button.hasAttribute('data-contact')) {
-    const model = models.find(item => item.id === button.dataset.contact);
-    document.querySelector('#message-block').hidden = !model;
-    message.value = model ? 'สนใจสอบถามโปรโมชัน BYD ' + model.name + ' ของโชว์รูม BYD PI-R ครับ/ค่ะ' : '';
-    document.querySelector('#copy-feedback').textContent = '';
-    contact.showModal();
+    openGlassDialog(contact, button);
   }
 });
-document.querySelector('#copy-message').addEventListener('click', async () => {
-  const feedback = document.querySelector('#copy-feedback');
-  try {
-    await navigator.clipboard.writeText(message.value);
-    feedback.textContent = 'คัดลอกข้อความแล้ว';
-  } catch {
-    message.focus();
-    message.select();
-    feedback.textContent = document.execCommand('copy') ? 'คัดลอกข้อความแล้ว' : 'เลือกคำสั่งคัดลอกจากข้อความที่เลือกไว้';
-  }
-});
-contact.addEventListener('click', event => { if (event.target === contact) contact.close(); });
-
 function listItems(lines, fill) {
   return lines.map(line => {
     const item = document.createElement('li');
@@ -82,26 +64,37 @@ function listItems(lines, fill) {
 function openFull(model, from) {
   if (!model || full.open) return;
   fillFull(model);
+  openGlassDialog(full, from);
+}
+function openGlassDialog(dialog, from) {
+  if (dialog.open) return;
   const source = from?.getBoundingClientRect();
-  full.style.setProperty('--offer-offset', source && source.top + source.height / 2 < innerHeight / 2 ? '-8px' : '8px');
-  full.showModal();
-  full.scrollTop = 0;
+  dialog.style.setProperty('--offer-offset', source && source.top + source.height / 2 < innerHeight / 2 ? '-8px' : '8px');
+  dialog.showModal();
+  dialog.scrollTop = 0;
   // Resolve both starting opacities before revealing the native dialog.
-  getComputedStyle(full, '::backdrop').opacity;
-  full.classList.add('is-visible');
+  getComputedStyle(dialog, '::backdrop').opacity;
+  dialog.classList.add('is-visible');
 }
-async function closeFull() {
-  if (!full.open || full.dataset.closing) return;
-  full.dataset.closing = '1';
-  full.classList.remove('is-visible');
+async function closeGlassDialog(dialog) {
+  if (!dialog.open || dialog.dataset.closing) return;
+  dialog.dataset.closing = '1';
+  dialog.classList.remove('is-visible');
   // CSS reverses an interrupted entrance from its current opacity.
-  const fades = full.getAnimations().filter(animation => animation.transitionProperty === 'opacity');
+  const fades = dialog.getAnimations().filter(animation => animation.transitionProperty === 'opacity');
   await Promise.allSettled(fades.map(animation => animation.finished));
-  full.close();
-  delete full.dataset.closing;
+  dialog.close();
+  delete dialog.dataset.closing;
 }
-full.addEventListener('cancel', event => { event.preventDefault(); closeFull(); });
-full.addEventListener('click', event => { if (event.target === full) closeFull(); });
+for (const dialog of [full, contact]) {
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeGlassDialog(dialog);
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) closeGlassDialog(dialog);
+  });
+}
 render('all');
 
 const rail = document.querySelector('.album-scroll');
