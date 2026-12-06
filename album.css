@@ -222,7 +222,7 @@ nav select.model-picker {
 .bar nav .promo-tab { display: inline-flex; }
 
 @media (max-width: 600px) {
-  .album-offer #album-benefits, .album-offer .offer-model span { display: none; }
+  .album-offer .offer-model span { display: none; }
 }
 
 .album-head {
@@ -382,3 +382,7 @@ html:has(.home-header) { scroll-padding-top:80px; }
 }
 
 #contact-dialog .branch { border-color:rgb(89 7 50 / 18%); }
+
+@media (max-width:600px) {
+  #album-benefits > li:nth-child(n+5) { display:none; }
+}
