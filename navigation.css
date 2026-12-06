@@ -14,14 +14,14 @@
   --nav-surface: #242124;
   --nav-hover: #373737;
 }
-nav a.promo-tab, nav :is(select, button).model-picker {
+nav a:is(.promo-tab, .calculator-tab), nav :is(select, button).model-picker {
   height: 36px;
   border-radius: 8px;
   font-family: inherit;
   font-size: 14px;
   line-height: 1.3;
 }
-nav a.promo-tab {
+nav a:is(.promo-tab, .calculator-tab) {
   padding-inline: 14px;
   color: var(--nav-ink);
   border: 1px solid var(--nav-line);
@@ -36,7 +36,7 @@ nav :is(select, button).model-picker {
   border-color: var(--nav-line);
   background: var(--nav-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23977f8d' stroke-width='1.7'/%3E%3C/svg%3E") right 11px center / 12px no-repeat;
 }
-.bar nav a:not(.promo-tab) {
+.bar nav a:not(.promo-tab, .calculator-tab) {
   display: inline-flex;
   align-items: center;
   padding: 6px clamp(5px, .65vw, 11px);
@@ -121,3 +121,22 @@ nav.model-links.dark a:is(:hover,:focus-visible) { background:#ffffff24; color:w
 .model-offer dl > div { display:flex; justify-content:space-between; gap:1rem; padding:.7rem 1.2rem; margin:.45rem 0; border-radius:25px; background:#f4eaf0; color:#332d34; }
 .model-offer dd { margin:0; font-weight:700; color:#590734; -webkit-text-stroke:.18px currentColor; }
 .model-offer li { margin-block:.35rem; }
+
+.bar nav a.calculator-tab {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-inline-start:0;
+  white-space:nowrap;
+}
+@media (max-width:960px) {
+  .bar nav:has(.calculator-tab) {
+    justify-content:safe center;
+    gap:6px;
+  }
+}
+@media (max-width:380px) {
+  .bar nav:has(.calculator-tab) { gap:4px; }
+  .bar nav:has(.calculator-tab) :is(.promo-tab, .calculator-tab) { padding-inline:8px; }
+  .bar nav:has(.calculator-tab) .model-picker { width:105px; padding-inline-start:9px; }
+}

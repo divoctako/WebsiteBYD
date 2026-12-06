@@ -1,0 +1,86 @@
+/* Installment calculator: builds on styles.css / album.css tokens (--wine, --ink, --edge). */
+
+.calc-intro { padding-block:clamp(28px,5vw,64px) clamp(18px,3vw,32px); }
+.calc-intro h1 { font-size:clamp(2.2rem,4.6vw,4.2rem); line-height:1.15; letter-spacing:-.04em; margin:.25em 0 .35em; color:var(--ink); }
+.calc-intro .nowrap { white-space:nowrap; }
+.calc-lede { max-width:52ch; color:#685a63; font-size:1.05rem; }
+
+.calc { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr); gap:clamp(20px,3vw,40px); align-items:start; padding-bottom:clamp(40px,5vw,72px); }
+
+/* form */
+.calc-form { display:grid; gap:14px; }
+.calc-car { margin:0; display:grid; grid-template-columns:minmax(0,320px) auto; justify-content:start; align-items:center; gap:22px; padding:22px 24px; border:1px solid var(--edge); border-radius:25px; background:#fff; }
+.calc-car img { display:block; width:100%; height:auto; aspect-ratio:2/1; object-fit:contain; object-position:center bottom; }
+.calc-car figcaption { display:grid; gap:4px; }
+.calc-car figcaption > * { white-space:nowrap; }
+.calc-car strong { font-size:clamp(1.4rem,2.4vw,2.2rem); line-height:1.15; letter-spacing:-.04em; }
+.calc-car #car-price { color:var(--wine); font-weight:700; -webkit-text-stroke:.18px currentColor; }
+.calc-power { font-size:.8rem; font-weight:700; letter-spacing:.12em; color:var(--wine); }
+
+.calc-step { margin:0; padding:18px 18px 16px; border:1px solid var(--edge); border-radius:25px; min-width:0; }
+.calc-step legend { float:left; width:100%; display:flex; align-items:center; gap:10px; margin-bottom:12px; padding:0; font-weight:700; font-size:1.05rem; }
+.calc-step legend span { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#f3e6ec; color:var(--wine); font-size:.85rem; }
+.calc-step legend + * { clear:both; }
+
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chips button {
+  display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  min-height:44px; padding:.5rem 1.05rem; border:2px solid rgb(89 7 50 / 14%); border-radius:25px;
+  background:#fff; color:var(--ink); font:600 .95rem/1.25 'IBM Plex Sans Thai',sans-serif;
+}
+.chips button small { font-weight:500; font-size:.78rem; color:#685a63; }
+.chips button[aria-checked=true] { background:var(--wine); border-color:var(--wine); color:#fff; }
+.chips button[aria-checked=true] small { color:#ffd7ec; }
+.chips-trim button { min-width:150px; }
+@media (hover:hover) { .chips button:hover { border-color:rgb(89 7 50 / 40%); } }
+@media (prefers-reduced-motion:no-preference) {
+  .chips button { transition:translate .25s ease, scale .25s ease, background-color .2s ease, border-color .2s ease; }
+  .chips button:active { scale:.95; }
+}
+
+.money-field { display:grid; gap:6px; margin-top:14px; font-size:.9rem; color:#685a63; }
+.money-input { display:flex; align-items:center; gap:8px; padding:0 18px; min-height:50px; border:2px solid rgb(89 7 50 / 14%); border-radius:25px; background:#fff; }
+.money-input:focus-within { border-color:var(--wine); }
+.money-input input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:700 1.2rem 'IBM Plex Sans Thai',sans-serif; color:var(--ink); }
+.money-input b { color:var(--ink); font-weight:600; }
+.calc-hint { min-height:1.4em; margin-top:8px; font-size:.86rem; color:var(--wine); }
+
+/* result */
+.calc-result { position:sticky; top:84px; }
+.result-card { padding:clamp(22px,3vw,32px); border-radius:25px; color:#fff; background:radial-gradient(ellipse at 85% 0%,#8a3a66 0,#590734 52%,#3c0523 100%); box-shadow:0 18px 40px rgb(89 7 52 / 22%); }
+.result-model { font-size:.9rem; color:#ffd7ec; }
+.result-card h2 { margin-top:14px; font-size:1rem; font-weight:600; letter-spacing:0; }
+.result-monthly { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:2px 0 4px; }
+.result-monthly strong { font-size:clamp(2.6rem,5vw,3.6rem); line-height:1.1; letter-spacing:-.04em; }
+.result-monthly span { font-weight:600; color:#ffe8f4; }
+.result-rate { display:inline-block; margin-top:4px; padding:4px 12px; border-radius:20px; background:rgb(255 255 255 / 12%); font-size:.85rem; }
+.result-rows { margin:20px 0; }
+.result-rows > div { display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid rgb(255 255 255 / 16%); }
+.result-rows dt { color:#ffe1f0; }
+.result-rows dd { font-weight:700; text-align:right; }
+.result-rows .result-total dd { font-size:1.15rem; }
+.result-actions { display:grid; gap:10px; }
+#top .result-card .button { width:100%; background:#fff; color:var(--wine); border-color:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; }
+#top .result-card .result-export { background:transparent; color:#fff; border-color:rgb(255 255 255 / 45%); }
+#top .result-card .result-export:disabled { opacity:.6; cursor:progress; }
+.result-note { margin-top:14px; font-size:.78rem; line-height:1.5; color:#f3cfe1; }
+
+/* perks */
+.calc-perks { padding-block:clamp(20px,4vw,48px) clamp(48px,6vw,88px); border-top:1px solid var(--edge); }
+.perk-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 24px; padding:0; list-style:none; }
+.perk-list li { position:relative; padding:12px 16px 12px 46px; border-radius:18px; background:#f7eff3; line-height:1.5; }
+.perk-list li::before { content:"✓"; position:absolute; left:16px; top:12px; width:20px; height:20px; display:grid; place-items:center; border-radius:50%; background:var(--wine); color:#fff; font-size:.7rem; font-weight:700; }
+
+@media (max-width:900px) {
+  .calc { grid-template-columns:1fr; }
+  .calc-result { position:static; }
+}
+@media (max-width:600px) {
+  .calc-car { grid-template-columns:minmax(0,1fr) auto; gap:12px; padding:10px 12px; }
+  .calc-car strong { font-size:1.3rem; }
+  .calc-car #car-price { font-size:.95rem; }
+  .calc-step { padding:14px 12px; }
+  .chips button { padding:.45rem .8rem; font-size:.9rem; }
+  .chips-trim button { min-width:0; flex:1 1 140px; }
+  .perk-list { grid-template-columns:1fr; }
+}

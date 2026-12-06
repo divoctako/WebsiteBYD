@@ -32,8 +32,8 @@
   <link rel="icon" href="assets/logo.webp">
   <link rel="stylesheet" href="styles.css">
   <script defer src="promotion-data.js"></script>
-  <link rel="stylesheet" href="album.css?v=94af1fbd"><link rel="stylesheet" href="navigation.css?v=8fb32862">
-  <script defer src="main.js?v=46c282b3"></script><script defer src="offer-sync.js?v=2"></script>
+  <link rel="stylesheet" href="album.css?v=calc1"><link rel="stylesheet" href="navigation.css?v=8dc1c53c">
+  <script defer src="main.js?v=calc1"></script><script defer src="offer-sync.js?v=2"></script>
 </head>
 <body id="top">
   <dialog class="brand-intro" aria-label="เข้าสู่หน้าโปรโมชัน PI-R Motor">
@@ -53,6 +53,7 @@
   <header class="home-header">
     <a class="home-brand" href="#top"><img src="assets/logo.webp" alt="PI-R Motor"></a>
     <nav aria-label="เมนูหลัก">
+      <a class="home-link" href="calculator/index.html">คำนวณค่างวด</a>
       <select class="model-picker" aria-label="เลือกรุ่นรถ BYD" onchange="if (this.value) { const url = this.value; this.selectedIndex = 0; location.assign(url); }"><option value="">รุ่นรถ BYD</option><option value="atto-1/index.html">ATTO 1</option><option value="atto-2/index.html">ATTO 2</option><option value="atto-3/index.html">ATTO 3</option><option value="dolphin/index.html">DOLPHIN</option><option value="seal-5/index.html">SEAL 5 DM-i</option><option value="seal-6/index.html">SEAL 6</option><option value="sealion-5/index.html">SEALION 5 DM-i</option><option value="sealion-6/index.html">SEALION 6 DM-i</option><option value="sealion-7/index.html">SEALION 7</option></select>
     </nav>
     <a class="home-contact" href="#showroom">ติดต่อเรา</a>
@@ -131,6 +132,7 @@
       <p class="promo-full__note">หน้าโปรโมชันไม่ได้ระบุวันสิ้นสุด</p>
       <div class="promo-full__actions">
         <button class="button" type="button" data-contact id="promo-full-contact">สอบถามโปรทาง LINE</button>
+        <a class="button button-glass" id="promo-full-calc">คำนวณค่างวด</a>
         <a class="button button-glass" id="promo-full-detail">รายละเอียดรุ่น</a>
       </div>
     </div>

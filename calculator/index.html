@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <title>คำนวณค่างวดรถ BYD | PI-R Motor</title>
+  <meta name="description" content="คำนวณค่างวดรถ BYD ทุกรุ่น เลือกเงินดาวน์และจำนวนปีที่ผ่อน ดูยอดดาวน์ ค่างวดต่อเดือน ดอกเบี้ยรวม พร้อมโปรโมชันและของแถมจาก BYD PI-R Motor ขอนแก่นและสกลนคร">
+  <link rel="canonical" href="https://divoctako.github.io/WebsiteBYD/calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="BYD PI-R Motor">
+  <meta property="og:title" content="คำนวณค่างวดรถ BYD | PI-R Motor">
+  <meta property="og:description" content="เลือกรุ่น เงินดาวน์ และจำนวนปีที่ผ่อน ดูค่างวดต่อเดือนพร้อมโปรโมชันของแถม">
+  <meta property="og:url" content="https://divoctako.github.io/WebsiteBYD/calculator/">
+  <meta property="og:image" content="https://divoctako.github.io/WebsiteBYD/og.jpg">
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="icon" href="../assets/logo.webp">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../album.css?v=calc1">
+  <link rel="stylesheet" href="../navigation.css?v=8dc1c53c">
+  <link rel="stylesheet" href="calculator.css?v=5">
+  <script defer src="../promotion-data.js"></script>
+  <script defer src="../offer-sync.js?v=2"></script>
+  <script defer src="calculator.js?v=7"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#calculator">ข้ามไปที่เครื่องคำนวณ</a>
+  <header class="home-header">
+    <a class="home-brand" href="../index.html"><img src="../assets/logo.webp" alt="PI-R Motor"></a>
+    <nav aria-label="เมนูหลัก">
+      <a class="home-link" href="../index.html">โปรโมชัน</a>
+      <select class="model-picker" aria-label="เลือกรุ่นรถ BYD" onchange="if (this.value) { const url = this.value; this.selectedIndex = 0; location.assign(url); }"><option value="">รุ่นรถ BYD</option><option value="../atto-1/index.html">ATTO 1</option><option value="../atto-2/index.html">ATTO 2</option><option value="../atto-3/index.html">ATTO 3</option><option value="../dolphin/index.html">DOLPHIN</option><option value="../seal-5/index.html">SEAL 5 DM-i</option><option value="../seal-6/index.html">SEAL 6</option><option value="../sealion-5/index.html">SEALION 5 DM-i</option><option value="../sealion-6/index.html">SEALION 6 DM-i</option><option value="../sealion-7/index.html">SEALION 7</option></select>
+    </nav>
+    <button class="home-contact" type="button" data-contact>ติดต่อเรา</button>
+  </header>
+
+  <main id="calculator">
+    <section class="calc-intro wrap">
+      <p class="overline">คำนวณค่างวด</p>
+      <h1>ผ่อน BYD <span class="nowrap">เดือนละเท่าไหร่</span></h1>
+      <p class="calc-lede">เลือกรุ่น เงินดาวน์ และจำนวนปีที่ผ่อน ระบบจะคำนวณค่างวดพร้อมแสดงโปรโมชันของแถมให้ทันที</p>
+    </section>
+
+    <section class="calc wrap" aria-label="เครื่องคำนวณค่างวด">
+      <form class="calc-form" id="calc-form" novalidate>
+        <figure class="calc-car">
+          <img id="car-image" width="800" height="800" alt="" decoding="async">
+          <figcaption>
+            <span class="calc-power" id="car-power"></span>
+            <strong id="car-name"></strong>
+            <span id="car-price"></span>
+          </figcaption>
+        </figure>
+
+        <fieldset class="calc-step">
+          <legend><span>1</span>เลือกรุ่น</legend>
+          <div class="chips" id="model-options" role="radiogroup" aria-label="รุ่นรถ"></div>
+        </fieldset>
+
+        <fieldset class="calc-step">
+          <legend><span>2</span>เลือกรุ่นย่อย</legend>
+          <div class="chips chips-trim" id="trim-options" role="radiogroup" aria-label="รุ่นย่อย"></div>
+        </fieldset>
+
+        <fieldset class="calc-step">
+          <legend><span>3</span>เงินดาวน์</legend>
+          <div class="chips" id="down-options" role="radiogroup" aria-label="เปอร์เซ็นต์เงินดาวน์"></div>
+          <label class="money-field">
+            <span>หรือระบุเงินดาวน์เอง</span>
+            <span class="money-input"><input id="down-amount" type="text" inputmode="numeric" autocomplete="off" aria-describedby="down-hint"><b>บาท</b></span>
+          </label>
+          <p class="calc-hint" id="down-hint" aria-live="polite"></p>
+        </fieldset>
+
+        <fieldset class="calc-step">
+          <legend><span>4</span>จำนวนปีที่ผ่อน</legend>
+          <div class="chips" id="year-options" role="radiogroup" aria-label="จำนวนปีที่ผ่อน"></div>
+        </fieldset>
+      </form>
+
+      <aside class="calc-result" aria-labelledby="result-title">
+        <div class="result-card" aria-live="polite">
+          <p class="result-model" id="result-model"></p>
+          <h2 id="result-title">ค่างวดต่อเดือน</h2>
+          <p class="result-monthly"><strong id="out-monthly">–</strong><span>บาท / เดือน</span></p>
+          <p class="result-rate" id="out-rate"></p>
+          <dl class="result-rows">
+            <div><dt>ราคารถ</dt><dd id="out-price">–</dd></div>
+            <div><dt>เงินดาวน์</dt><dd id="out-down">–</dd></div>
+            <div><dt>ยอดจัดไฟแนนซ์</dt><dd id="out-financed">–</dd></div>
+            <div><dt>ดอกเบี้ยรวมทั้งหมด</dt><dd id="out-interest">–</dd></div>
+            <div class="result-total"><dt>ยอดผ่อนรวม</dt><dd id="out-total">–</dd></div>
+          </dl>
+          <div class="result-actions">
+            <button class="button result-contact" type="button" data-contact>สอบถามทีมขาย</button>
+            <button class="button result-export" type="button" id="export-image">บันทึกสรุปเป็นรูป</button>
+          </div>
+          <p class="result-note">ตัวเลขเป็นการประมาณการเบื้องต้น อัตราดอกเบี้ยและการอนุมัติขึ้นอยู่กับเงื่อนไขของสถาบันการเงิน</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="calc-perks wrap" aria-labelledby="perks-title">
+      <div class="section-heading">
+        <div><p class="overline">โปรโมชันและของแถม</p><h2 id="perks-title"></h2></div>
+      </div>
+      <ul class="perk-list" id="perk-list"></ul>
+    </section>
+
+    <section class="showroom" id="showroom" aria-labelledby="showroom-title">
+      <div class="wrap showroom-layout">
+        <div>
+          <p class="overline">โชว์รูม BYD PI-R</p>
+          <h2 id="showroom-title">คุยกับทีมขาย<br>BYD PI-R Motor</h2>
+          <p>ขอนแก่น · สกลนคร</p>
+          <button class="button button-white" type="button" data-contact>เลือกช่องทางติดต่อ</button>
+        </div>
+        <img src="../assets/logo-white.webp" alt="PI-R Motor" width="520" height="90" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>BYD PI-R Motor</span>
+    <a href="../index.html">กลับหน้าโปรโมชัน</a>
+    <a href="#top">กลับด้านบน</a>
+  </footer>
+
+  <dialog class="glass-dialog" id="contact-dialog" aria-labelledby="contact-title">
+    <div class="glass-dialog__body">
+      <button class="glass-dialog__close" type="button" data-dialog-close aria-label="ปิด">×</button>
+      <p class="promo-full__model">BYD PI-R MOTOR</p>
+      <h2 id="contact-title">ช่องทางติดต่อ</h2>
+      <div class="branch">
+        <h3>ขอนแก่น</h3>
+        <a class="button" href="https://lin.ee/sQIsasb" target="_blank" rel="noopener">เปิด LINE ขอนแก่น</a>
+        <a class="text-link" href="tel:0933193303">093-319-3303</a>
+      </div>
+      <div class="branch">
+        <h3>สกลนคร</h3>
+        <a class="text-link" href="tel:0623602776">062-360-2776</a>
+      </div>
+    </div>
+  </dialog>
+  <script src="../model-picker.js"></script>
+</body>
+</html>

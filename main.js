@@ -232,6 +232,7 @@ function fillFull(model) {
   }));
   document.querySelector('#promo-full-perks').replaceChildren(...listItems(offerDetails(promotion), (item, line) => { item.textContent = line; }));
   document.querySelector('#promo-full-contact').dataset.contact = model.id;
+  document.querySelector('#promo-full-calc').href = 'calculator/index.html?model=' + model.id;
   const detail = document.querySelector('#promo-full-detail');
   detail.hidden = !detailUrl(model.id);
   if (detailUrl(model.id)) detail.href = detailUrl(model.id);
