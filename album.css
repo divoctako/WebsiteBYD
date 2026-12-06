@@ -1,5 +1,5 @@
 body {font-family:'IBM Plex Sans Thai',sans-serif;background:white}
-.album {--reserved:370px;--cover:min(81vw,480px,max(90px,calc((100svh - var(--reserved)) / 1.5)));--cover-height:calc(var(--cover)*1.5);--step:calc(var(--cover)*.44);background:#000;color:#fafafa;padding-bottom:36px}
+.album {--reserved:370px;--cover:min(81vw,480px,max(90px,calc((100svh - var(--reserved)) / 1.5)));--cover-height:calc(var(--cover)*1.5);--step:calc(var(--cover)*.44);background:#fff;color:#252525;padding-bottom:36px}
 .album-head,.album-offer {width:min(1120px,90%);margin:auto;display:flex;align-items:center;justify-content:space-between}
 .album-head {height:clamp(48px,7svh,68px);border-bottom:1px solid #343136}
 .album-head img {width:100px;object-fit:contain}
@@ -19,49 +19,34 @@ body {font-family:'IBM Plex Sans Thai',sans-serif;background:white}
 .album-cover img {display:block;width:100%;height:100%;object-fit:cover}
 /* side covers are dimmed with an overlay's opacity (cheap for the GPU) rather than an image filter */
 .album-cover::after {content:"";position:absolute;inset:0;background:#000;opacity:calc(1 - var(--cover-brightness,1));pointer-events:none}
-.album-nav {display:flex;align-items:center;justify-content:center;gap:18px;color:#fafafa}
+.album-nav {display:flex;align-items:center;justify-content:center;gap:18px;color:inherit}
 .album-nav button {width:42px;height:42px;background:#19181b;color:inherit;border:1px solid #625f65;border-radius:50%;font-size:19px;cursor:pointer}
 .album-nav button:disabled {opacity:.3}
 #album-count {font:12px Michroma,sans-serif}
-/* Price card: clear "liquid glass". Kept cheap for phones: one backdrop-filter, static gradients
-   and inset shadows only (no SVG filters, nothing animated on the card itself). */
 .album-offer {
   position:relative;z-index:2;isolation:isolate;margin:calc(-1 * (var(--cover-height)*.46 + 23px)) auto 20px;
   width:fit-content;max-width:92%;box-sizing:border-box;
-  gap:16px;padding:12px 18px;border-radius:22px;
-  /* rim: brighter where the light hits (top-left). Plain borders, no CSS masks, so every phone
-     browser draws it the same */
-  border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.55);border-left-color:rgba(255,255,255,.34);
-  color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.28);
-  /* no backdrop-filter support: smoked glass so the white text stays readable */
-  background:rgba(24,22,30,.66);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.5),
-    inset 0 -1px 0 rgba(255,255,255,.1),
-    inset 0 16px 22px -16px rgba(255,255,255,.3),
-    0 12px 32px -14px rgba(0,0,0,.6);
+  gap:16px;padding:12px 18px;border-radius:25px;
+  border:2px solid rgb(255 255 255 / 20%);
+  --glass-tint:255 255 255;
+  --glass-ink:#210617;
+  color:#171217;
+  box-shadow:0 8px 28px rgb(32 24 32 / 16%);
+  background:#f8f7f8;
 }
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+@supports ((backdrop-filter:blur(3px)) or (-webkit-backdrop-filter:blur(3px))) {
   .album-offer {
-    /* mostly clear: a faint top-left glare over what is behind, darkened just enough for white text */
-    background:
-      linear-gradient(155deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.07)),
-      rgba(16,14,22,.14);
-    -webkit-backdrop-filter:blur(16px) saturate(180%) brightness(.8);
-    backdrop-filter:blur(16px) saturate(180%) brightness(.8);
+    background:rgb(255 255 255 / 50%);
+    -webkit-backdrop-filter:blur(3px);
+    backdrop-filter:blur(3px);
   }
 }
-/* soft specular highlight across the top */
-.album-offer::after {
-  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(120% 60% at 22% -12%,rgba(255,255,255,.26),transparent 58%);
-}
-#album-benefits {list-style:disc;margin:6px 0 0;padding-inline-start:1.1em;text-align:left;font-size:clamp(13px,1.3vw,16px);line-height:1.55;color:rgba(255,255,255,.92)}
-#album-benefits li::marker {color:rgba(255,255,255,.55)}
-.album-offer .offer-model {display:block;font-size:.85em;color:rgba(255,255,255,.78);text-decoration:none}
-.album-offer a.offer-model[href] span {color:#ffd2ea;font-weight:600}
+#album-benefits {list-style:disc;margin:6px 0 0;padding-inline-start:1.1em;text-align:left;font-size:clamp(13px,1.3vw,16px);line-height:1.55;color:#101010}
+#album-benefits li::marker {color:#685968}
+.album-offer .offer-model {display:block;font-size:.85em;color:#1b1419;text-decoration:none}
+.album-offer a.offer-model[href] span {color:#2e0519;font-weight:600}
 .album-offer a.offer-model[href]:hover span {text-decoration:underline;text-underline-offset:3px}
-.album-offer h2 {margin:4px 0;color:#fff;font:600 clamp(17px,2vw,25px)/1.35 'IBM Plex Sans Thai',sans-serif}
+.album-offer h2 {margin:4px 0;color:inherit;font:600 clamp(17px,2vw,25px)/1.35 'IBM Plex Sans Thai',sans-serif}
 .footer {background:#fff}
 @media(max-width:600px){.album{--reserved:290px}.album-head{height:46px}.album-offer{gap:6px;flex-direction:column;text-align:center;padding:8px 14px}.album h1{margin-top:8px}.album{padding-bottom:12px}}
 
@@ -159,45 +144,47 @@ html:has(.brand-intro[open]) :is(.album-offer,.album-nav) {
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:background-color .2s,border-color .2s;
 }
 .offer-more:hover {background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.6)}
-.offer-more:focus-visible {outline:2px solid #fff;outline-offset:3px}
+.offer-more:focus-visible {outline:2px solid #590732;outline-offset:3px}
 
 /* full promotion panel: the same liquid glass, larger */
 .promo-full {
   width:min(520px,92vw);max-width:none;max-height:min(86svh,780px);padding:0;overflow:auto;overscroll-behavior:contain;
-  border-radius:28px;transform-origin:0 0;color:#fff;
-  border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.5);border-left-color:rgba(255,255,255,.3);
-  background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 40%,rgba(255,255,255,.07)),rgba(22,20,30,.88);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 22px 30px -22px rgba(255,255,255,.26),0 30px 80px -24px rgba(0,0,0,.75);
+  background:rgb(255 255 255 / 60%);
+  border:2px solid rgba(255,255,255,.2);
+  border-radius:25px;
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
+  color:#211d22;
+  box-shadow:0 8px 28px rgb(32 24 32 / 16%);
 }
-.promo-full::backdrop {background:rgba(6,4,10,.62);backdrop-filter:none}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  /* blur only once the panel has landed (.is-settled): a moving blur is what makes phones stutter */
-  .promo-full.is-settled {
-    background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 40%,rgba(255,255,255,.07)),rgba(22,20,30,.62);
-    -webkit-backdrop-filter:blur(22px) saturate(170%);
-    backdrop-filter:blur(22px) saturate(170%);
-  }
-}
+.promo-full::backdrop {background:transparent;backdrop-filter:none}
 .promo-full__body {position:relative;padding:28px 26px 24px}
 .promo-full__close {
   position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font-size:24px;line-height:1;cursor:pointer;
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:inherit;font-size:24px;line-height:1;cursor:pointer;
 }
-.promo-full__model {font-size:14px;color:rgba(255,255,255,.75);padding-right:48px}
-.promo-full h2 {margin:4px 0 18px;font:600 clamp(24px,5vw,32px)/1.25 'IBM Plex Sans Thai',sans-serif;letter-spacing:-.02em;color:#fff}
-.promo-full h3 {margin:18px 0 8px;font:600 12px/1.4 'IBM Plex Sans Thai',sans-serif;letter-spacing:.12em;color:rgba(255,255,255,.6)}
+.promo-full__model {font-size:14px;color:#352a33;padding-right:48px}
+.promo-full h2 {margin:4px 0 18px;font:600 clamp(24px,5vw,32px)/1.25 'IBM Plex Sans Thai',sans-serif;letter-spacing:-.02em;color:inherit}
+.promo-full h3 {margin:18px 0 8px;font:600 12px/1.4 'IBM Plex Sans Thai',sans-serif;letter-spacing:.12em;color:#101010}
 .promo-full ul {margin:0;padding:0;list-style:none}
 .promo-full__trims li {
   display:flex;justify-content:space-between;gap:16px;padding:10px 14px;margin-bottom:6px;
   border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
 }
+#top .promo-full__trims li {
+  background:rgb(255 255 255 / 55%);
+  border:1px solid rgb(89 7 50 / 15%);
+  color:#332d34;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
 .promo-full__trims b {font-weight:600;white-space:nowrap}
-.promo-full__perks li {position:relative;padding:6px 0 6px 26px;line-height:1.5;color:rgba(255,255,255,.92)}
-.promo-full__perks li::before {content:"✓";position:absolute;left:2px;top:6px;color:#ffd2ea;font-weight:700}
-.promo-full__note {margin-top:16px;font-size:12px;color:rgba(255,255,255,.55)}
+.promo-full__perks li {position:relative;padding:6px 0 6px 26px;line-height:1.5;color:#101010}
+.promo-full__perks li::before {content:"✓";position:absolute;left:2px;top:6px;color:#590732;font-weight:700}
+.promo-full__note {margin-top:16px;font-size:12px;color:#101010}
 .promo-full__actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .promo-full__actions .button {flex:1 1 180px}
-.promo-full .button-glass {background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.32)}
+.promo-full .button-glass {background:rgba(255,255,255,.12);color:inherit;border-color:rgba(255,255,255,.32)}
 .promo-full [hidden] {display:none}
 @media (max-width:600px) {
   .offer-more {margin-top:6px;padding:6px 12px;font-size:12px}
@@ -257,4 +244,139 @@ nav select.model-picker {
 @media (max-width: 380px) {
   .album-head { width: 96%; padding-inline: 6px; }
   .album-head img { width: 76px; }
+}
+
+/* Match the model picker's glass on light and dark menu surfaces. */
+#top {
+  --glass-tint: 0 0 0;
+  --glass-ink: #42102b;
+}
+#top .showroom {
+  --glass-tint: 255 255 255;
+  --glass-ink: #fff;
+}
+#top :is(.button, .promo-tab, .model-picker, .album-nav button, .offer-more, [data-filter], .promo-full__close, .close) {
+  background-color: rgb(var(--glass-tint) / 10%);
+  color: var(--glass-ink);
+  border: 2px solid rgb(var(--glass-tint) / 20%);
+  border-radius: 25px;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.card-actions { --glass-ink: #252525; }
+#top .filters button[aria-pressed="true"] {
+  border-color: var(--wine);
+  color: var(--wine);
+}
+/* Keep the glass in place while the backdrop and panel fade together. */
+@media (prefers-reduced-motion: no-preference) {
+  #promo-full, #promo-full::backdrop {
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+  }
+  #promo-full.is-visible, #promo-full.is-visible::backdrop {
+    opacity: 1;
+    transition-duration: 300ms;
+  }
+  #promo-full .promo-full__body {
+    transform: translateY(var(--offer-offset, 8px));
+    transition: transform 260ms cubic-bezier(.2,.8,.2,1);
+  }
+  #promo-full.is-visible .promo-full__body { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #top :is(.button, .promo-tab, .model-picker, .album-nav button, .offer-more, [data-filter], .promo-full__close, .close) {
+    transition: translate .25s ease, scale .25s ease, background-color .25s ease;
+  }
+  @media (hover: hover) {
+    #top :is(.button, .promo-tab, .model-picker, .album-nav button, .offer-more, [data-filter], .promo-full__close, .close):hover {
+      translate: 0 -3px;
+    }
+  }
+  #top :is(.button, .promo-tab, .model-picker, .album-nav button, .offer-more, [data-filter], .promo-full__close, .close):active {
+    translate: 0;
+    scale: .94;
+  }
+}
+
+#top .card-actions button[data-details] {
+  background: #590732;
+  border-color: #590732;
+  color: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#top .album-head {
+  background: #fff;
+  border-color: transparent;
+}
+#top .model-links.dark {
+  background: rgb(255 255 255 / 96%);
+  color: #42102b;
+  text-shadow: none;
+}
+#top .model-links.dark a:is(:hover,:focus-visible) {
+  background: #f3e6ec;
+  color: #590732;
+}
+
+/* Keep vehicle prices distinct from benefit amounts and finance terms. */
+#album-offer,
+.card-offer .offer-value, #promo-full-title, .promo-full__trims b { color:var(--wine, #590734); font-weight:700; -webkit-text-stroke:.18px currentColor; }
+
+html:has(.home-header) { scroll-padding-top:80px; }
+.home-header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:64px;
+  padding:8px clamp(12px,4vw,48px);
+  background:#fff;
+  color:var(--wine,#590734);
+}
+@supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  .home-header {
+    background:rgb(255 255 255 / 10%);
+    -webkit-backdrop-filter:blur(4px);
+    backdrop-filter:blur(4px);
+  }
+}
+.home-header .home-brand { margin-inline-end:auto; }
+.home-brand img { display:block; width:clamp(105px,15vw,150px); height:auto; }
+.home-header nav { display:flex; align-items:center; gap:5px; }
+.home-header :is(.home-contact, .model-picker) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:4px 13px;
+  border:1px solid #decdd8;
+  border-radius:24px;
+  color:inherit;
+  font:600 14px/1.3 'IBM Plex Sans Thai',sans-serif;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.home-header .model-picker {
+  width:auto;
+  padding-inline-end:30px;
+  appearance:none;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23977f8d' stroke-width='1.7'/%3E%3C/svg%3E") right 10px center/12px no-repeat;
+  cursor:pointer;
+}
+.home-header .home-contact { background:var(--wine,#590734); color:#fff; }
+#top:has(.home-header) .model-links { border:0; }
+.home-header + main .album h1 { position:static; transform:none; }
+@media (max-width:600px) {
+  html:has(.home-header) { scroll-padding-top:112px; }
+  .home-header { display:grid; grid-template-columns:1fr auto; gap:5px 8px; }
+  .home-header nav { grid-area:2 / 1 / 3 / -1; }
+  .home-header .home-contact { grid-area:1 / 2; }
+  .home-header :is(.home-contact, .model-picker) { min-height:36px; }
 }

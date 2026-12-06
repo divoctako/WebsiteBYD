@@ -27,7 +27,7 @@ nav a.promo-tab {
   border: 1px solid var(--nav-line);
   background: var(--nav-surface);
 }
-.album-head nav a.promo-tab { background: #faf7f4; color: #242124; }
+.album-head nav a.promo-tab { background: #fff; color: #242124; }
 nav :is(select, button).model-picker {
   appearance: none;
   padding: 0 30px 0 13px;
@@ -56,19 +56,36 @@ nav :is(a, select, button):focus-visible { outline: 2px solid currentColor; outl
   .bar nav .model-picker + a { margin-inline-start: 3px; }
 }
 
-header:has(> .bar) { background-color: #fff; }
-@supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
-  header:has(> .bar) {
-    background-color: rgba(255, 255, 255, .82);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+header:has(> .bar), header.album-head {
+  --header-glass: 255 255 255;
+  box-sizing: border-box;
+  border: 2px solid rgb(var(--header-glass) / 20%);
+  border-radius: 25px;
+  background: rgb(var(--header-glass));
+}
+header.album-head { --header-glass: 0 0 0; }
+@supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  header:has(> .bar), header.album-head {
+    background: rgb(var(--header-glass) / 10%);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
   }
 }
 .bar nav { --nav-surface: rgba(255, 255, 255, .55); }
-.bar nav a { background-color: transparent; color: #590732; }
-.bar nav :is(a, select, button)[aria-current] { background-color: #f3e6ec; color: #590732; }
+.bar nav :is(a, .model-picker), .bar .pill {
+  color: #590732;
+  background-color: rgb(255 255 255 / 10%);
+  border: 2px solid rgb(89 7 50 / 16%);
+  border-radius: 25px;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.bar nav :is(a, select, button)[aria-current] {
+  background-color: #f3e6ec;
+  border-color: rgb(89 7 50 / 32%);
+  color: #590732;
+}
 .bar .pill { background-color: #590732; color: #fff; }
-
 @media (min-width: 961px) { .bar nav a.mobile-section { display:none; } }
 @media (max-width: 960px) {
   main > section[id], footer[id] { scroll-margin-top: var(--model-header-height, 92px); }
@@ -78,14 +95,18 @@ nav button.model-picker { align-items:center; text-align:left; }
 .model-links {
   position:fixed; inset:auto; margin:0; padding:6px; box-sizing:border-box;
   overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
-  border:1px solid #dfd6db; border-radius:12px; background:#fff; color:#42102b;
-  box-shadow:0 10px 32px #210b182b;
+  border:2px solid rgb(255 255 255 / 20%); border-radius:25px;
+  background:#fff; color:#42102b;
   font:500 15px/1.4 "IBM Plex Sans Thai", sans-serif;
 }
-.model-links.dark { background:#212125; color:#fff; border-color:#ffffff40; }
-@supports ((backdrop-filter:blur(18px)) or (-webkit-backdrop-filter:blur(18px))) {
-  .model-links { background:rgb(255 255 255 / 86%); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
-  .model-links.dark { background:rgb(24 24 28 / 88%); }
+.model-links.dark { background:#212125; color:#fff; border-color:rgb(0 0 0 / 20%); }
+@supports ((backdrop-filter:blur(4px)) or (-webkit-backdrop-filter:blur(4px))) {
+  .model-links {
+    background:rgb(255 255 255 / 10%);
+    -webkit-backdrop-filter:blur(4px);
+    backdrop-filter:blur(4px);
+  }
+  .model-links.dark { background:rgb(0 0 0 / 10%); text-shadow:0 1px 3px #000; }
 }
 nav.model-links:not(:popover-open) { display:none; }
 nav.model-links:popover-open { display:block; }
@@ -96,3 +117,7 @@ nav.model-links.dark a:is(:hover,:focus-visible) { background:#ffffff24; color:w
   .model-links:popover-open { animation:model-links-in .18s ease-out; }
 }
 @keyframes model-links-in { from { opacity:0; transform:scale(.97); } to { opacity:1; transform:scale(1); } }
+
+.model-offer dl > div { display:flex; justify-content:space-between; gap:1rem; padding:.7rem 1.2rem; margin:.45rem 0; border-radius:25px; background:#f4eaf0; color:#332d34; }
+.model-offer dd { margin:0; font-weight:700; color:#590734; -webkit-text-stroke:.18px currentColor; }
+.model-offer li { margin-block:.35rem; }

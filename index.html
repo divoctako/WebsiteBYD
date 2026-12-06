@@ -32,8 +32,8 @@
   <link rel="icon" href="assets/logo.webp">
   <link rel="stylesheet" href="styles.css">
   <script defer src="promotion-data.js"></script>
-  <link rel="stylesheet" href="album.css?v=dark-glass-1"><link rel="stylesheet" href="navigation.css?v=glass-picker-list-2">
-  <script defer src="main.js"></script>
+  <link rel="stylesheet" href="album.css?v=b9e2109b"><link rel="stylesheet" href="navigation.css?v=8fb32862">
+  <script defer src="main.js?v=53401cd0"></script><script defer src="offer-sync.js?v=2"></script>
 </head>
 <body id="top">
   <dialog class="brand-intro" aria-label="เข้าสู่หน้าโปรโมชัน PI-R Motor">
@@ -50,9 +50,15 @@
   </dialog>
   <script src="intro.js"></script>
   <a class="skip" href="#offers">ข้ามไปดูโปรรายรุ่น</a>
+  <header class="home-header">
+    <a class="home-brand" href="#top"><img src="assets/logo.webp" alt="PI-R Motor"></a>
+    <nav aria-label="เมนูหลัก">
+      <select class="model-picker" aria-label="เลือกรุ่นรถ BYD" onchange="if (this.value) { const url = this.value; this.selectedIndex = 0; location.assign(url); }"><option value="">รุ่นรถ BYD</option><option value="atto-1/index.html">ATTO 1</option><option value="atto-2/index.html">ATTO 2</option><option value="atto-3/index.html">ATTO 3</option><option value="dolphin/index.html">DOLPHIN</option><option value="seal-5/index.html">SEAL 5 DM-i</option><option value="seal-6/index.html">SEAL 6</option><option value="sealion-5/index.html">SEALION 5 DM-i</option><option value="sealion-6/index.html">SEALION 6 DM-i</option><option value="sealion-7/index.html">SEALION 7</option></select>
+    </nav>
+    <a class="home-contact" href="#showroom">ติดต่อเรา</a>
+  </header>
   <main>
     <section class="album" aria-labelledby="album-title">
-      <header class="album-head"><img src="assets/logo-white.webp" alt="PI-R Motor"><nav aria-label="เมนูหลัก"><a class="site-tab promo-tab" href="#top">โปรโมชั่น</a><select class="model-picker" aria-label="เลือกรุ่นรถ BYD" onchange="if (this.value) { const url = this.value; this.selectedIndex = 0; location.assign(url); }"><option value="">รุ่นรถ BYD</option><option value="atto-1/index.html">ATTO 1</option><option value="atto-2/index.html">ATTO 2</option><option value="atto-3/index.html">ATTO 3</option><option value="dolphin/index.html">DOLPHIN</option><option value="seal-5/index.html">SEAL 5 DM-i</option><option value="seal-6/index.html">SEAL 6</option><option value="sealion-5/index.html">SEALION 5 DM-i</option><option value="sealion-6/index.html">SEALION 6 DM-i</option><option value="sealion-7/index.html">SEALION 7</option></select></nav></header>
       <h1 id="album-title">โปรโมชัน BYD</h1>
       <div class="lake-stage">
       <div class="album-scroll" tabindex="0" role="region" aria-label="เลือกรุ่นรถด้วยการเลื่อนหรือปุ่มลูกศร"><div class="album-track"></div></div>

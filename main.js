@@ -72,12 +72,6 @@ document.querySelector('#copy-message').addEventListener('click', async () => {
 });
 contact.addEventListener('click', event => { if (event.target === contact) contact.close(); });
 
-/* ---- full promotion: a glass panel that grows out of the card that was tapped ----
-   FLIP: the panel opens at its final size, then a transform starts it at the card's box and
-   eases it to none. Only transform/opacity animate (GPU), and the panel's backdrop blur is
-   switched on once it has landed, so the morph stays smooth on phones. */
-let fullFrom = null;
-const fullEase = 'cubic-bezier(.2,.8,.2,1)';
 function listItems(lines, fill) {
   return lines.map(line => {
     const item = document.createElement('li');
@@ -85,58 +79,26 @@ function listItems(lines, fill) {
     return item;
   });
 }
-function fromTransform(from) {
-  const a = from.getBoundingClientRect(), b = full.getBoundingClientRect();
-  return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`;
-}
-function onScreen(element) {
-  const box = element?.getBoundingClientRect();
-  return Boolean(box && box.width > 0 && box.bottom > 0 && box.top < innerHeight);
-}
 function openFull(model, from) {
   if (!model || full.open) return;
-  const promotion = offers[model.id];
-  document.querySelector('#promo-full-model').textContent = 'BYD ' + model.name;
-  document.querySelector('#promo-full-title').textContent = startingPrice(promotion);
-  document.querySelector('#promo-full-trims').replaceChildren(...listItems(Object.entries(promotion.prices), (item, [name, price]) => {
-    item.append(Object.assign(document.createElement('span'), {textContent: name}), Object.assign(document.createElement('b'), {textContent: baht(price)}));
-  }));
-  document.querySelector('#promo-full-perks').replaceChildren(...listItems(offerDetails(promotion), (item, line) => { item.textContent = line; }));
-  document.querySelector('#promo-full-contact').dataset.contact = model.id;
-  const detail = document.querySelector('#promo-full-detail');
-  detail.hidden = !detailUrl(model.id);
-  if (detailUrl(model.id)) detail.href = detailUrl(model.id);
-  fullFrom = onScreen(from) ? from : null;
-  full.classList.remove('is-settled');
+  fillFull(model);
+  const source = from?.getBoundingClientRect();
+  full.style.setProperty('--offer-offset', source && source.top + source.height / 2 < innerHeight / 2 ? '-8px' : '8px');
   full.showModal();
   full.scrollTop = 0;
-  if (reduced.matches || !fullFrom) return full.classList.add('is-settled');
-  full.animate([{transform: fromTransform(fullFrom), opacity: .55}, {transform: 'none', opacity: 1}], {duration: 480, easing: fullEase});
-  full.firstElementChild.animate([{opacity: 0}, {opacity: 0, offset: .4}, {opacity: 1}], {duration: 480});
-  try { full.animate([{opacity: 0}, {opacity: 1}], {duration: 480, pseudoElement: '::backdrop'}); } catch {}
-  fullFrom.style.visibility = 'hidden';
-  setTimeout(() => { if (full.open && !full.dataset.closing) full.classList.add('is-settled'); }, 480);
+  // Resolve both starting opacities before revealing the native dialog.
+  getComputedStyle(full, '::backdrop').opacity;
+  full.classList.add('is-visible');
 }
-function closeFull() {
+async function closeFull() {
   if (!full.open || full.dataset.closing) return;
-  const from = fullFrom;
-  let closed = false;
-  const done = () => {
-    if (closed) return;
-    closed = true;
-    full.getAnimations({subtree: true}).forEach(animation => animation.cancel());
-    delete full.dataset.closing;
-    full.close();
-    if (from) from.style.visibility = '';
-  };
-  if (reduced.matches || !from) return done();
   full.dataset.closing = '1';
-  full.classList.remove('is-settled');
-  full.firstElementChild.animate([{opacity: 1}, {opacity: 0, offset: .45}, {opacity: 0}], {duration: 380, fill: 'forwards'});
-  try { full.animate([{opacity: 1}, {opacity: 0}], {duration: 380, pseudoElement: '::backdrop', fill: 'forwards'}); } catch {}
-  full.animate([{transform: 'none', opacity: 1}, {transform: fromTransform(from), opacity: .55}], {duration: 380, easing: fullEase, fill: 'forwards'})
-    .finished.then(done, done);
-  setTimeout(done, 460); // the panel must always close, even if the browser stops running animations
+  full.classList.remove('is-visible');
+  // CSS reverses an interrupted entrance from its current opacity.
+  const fades = full.getAnimations().filter(animation => animation.transitionProperty === 'opacity');
+  await Promise.allSettled(fades.map(animation => animation.finished));
+  full.close();
+  delete full.dataset.closing;
 }
 full.addEventListener('cancel', event => { event.preventDefault(); closeFull(); });
 full.addEventListener('click', event => { if (event.target === full) closeFull(); });
@@ -267,3 +229,25 @@ rail.addEventListener('wheel', event => {
 window.addEventListener('resize', () => { slotWidth = 0; go(active, 'instant'); });
 go(openingIndex, 'instant');
 show(openingIndex);
+
+function fillFull(model) {
+  const promotion = offers[model.id];
+  document.querySelector('#promo-full-model').textContent = 'BYD ' + model.name;
+  document.querySelector('#promo-full-title').textContent = startingPrice(promotion);
+  document.querySelector('#promo-full-trims').replaceChildren(...listItems(Object.entries(promotion.prices), (item, [name, price]) => {
+    item.append(Object.assign(document.createElement('span'), {textContent: name}), Object.assign(document.createElement('b'), {textContent: baht(price)}));
+  }));
+  document.querySelector('#promo-full-perks').replaceChildren(...listItems(offerDetails(promotion), (item, line) => { item.textContent = line; }));
+  document.querySelector('#promo-full-contact').dataset.contact = model.id;
+  const detail = document.querySelector('#promo-full-detail');
+  detail.hidden = !detailUrl(model.id);
+  if (detailUrl(model.id)) detail.href = detailUrl(model.id);
+}
+document.addEventListener('offers-updated', () => {
+  for (const card of grid.children) {
+    const id = card.querySelector('[data-details]')?.dataset.details;
+    if (offers[id]) card.querySelector('.offer-value').textContent = startingPrice(offers[id]);
+  }
+  if (active >= 0) displayOffer(models[active], false);
+  if (full.open) fillFull(models.find(model => model.id === document.querySelector('#promo-full-contact').dataset.contact));
+});

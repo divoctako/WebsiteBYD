@@ -30,6 +30,7 @@ const offers = {
 const baht = value => value.toLocaleString('th-TH') + ' บาท';
 const startingPrice = offer => 'เริ่มต้น ' + baht(Math.min(...Object.values(offer.prices)));
 function offerHighlights(offer) {
+  if (offer.highlights) return offer.highlights;
   return [
     'ดอกเบี้ย ' + offer.rate + '% นาน 48 เดือน',
     offer.care ? 'ฟรีแพ็กเกจบำรุงรักษา BYD Care for DM-i' :
@@ -39,6 +40,7 @@ function offerHighlights(offer) {
   ];
 }
 function offerDetails(offer) {
+  if (offer.extra) return [...new Set([...offer.highlights, ...offer.extra])];
   return [...new Set([
     ...offerHighlights(offer),
     ...(offer.insurance ? ['ฟรีประกันภัยชั้น 1 และ พ.ร.บ.'] : []),
