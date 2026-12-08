@@ -227,7 +227,6 @@
     const interest = financed * rate / 100 * state.years;
     const months = state.years * 12;
     const monthly = Math.ceil((financed + interest) / months);
-    const total = monthly * months;
 
     if (!typing) downInput.value = fmt(down);
     $('#down-hint').textContent = hint;
@@ -239,8 +238,7 @@
     $('#out-down').textContent = money(down) + ' (' + pctText(downPct) + ')';
     $('#out-financed').textContent = money(financed);
     $('#out-interest').textContent = money(interest);
-    $('#out-total').textContent = money(total);
-    lastResult = {carPrice, down, downPct, financed, interest, monthly, total, months, rate};
+    lastResult = {carPrice, down, downPct, financed, interest, monthly, months, rate};
   }
 
   downInput.addEventListener('input', () => {
@@ -321,7 +319,7 @@
       ctx.font = '400 28px ' + FONT;
       const perkLines = perks.map(text => wrap(ctx, text, W - P * 2 - 84));
       const perkHeight = perkLines.reduce((sum, rows) => sum + rows.length * 40 + 22, 0);
-      const H = 1060 + perkHeight + 230;
+      const H = 1002 + perkHeight + 230;
       const scale = 2; // crisp on phones
       canvas.width = W * scale;
       canvas.height = H * scale;
@@ -367,7 +365,7 @@
 
       // result card
       y = 490;
-      const cardH = 530;
+      const cardH = 472;
       const gradient = ctx.createLinearGradient(P, y, W - P, y + cardH);
       gradient.addColorStop(0, '#7a2a56');
       gradient.addColorStop(.55, wine);
@@ -392,8 +390,7 @@
       const rows = [
         ['เงินดาวน์', money(r.down) + ' (' + pctText(r.downPct) + ')'],
         ['ยอดจัดไฟแนนซ์', money(r.financed)],
-        ['ดอกเบี้ยรวมทั้งหมด', money(r.interest)],
-        ['ยอดผ่อนรวม', money(r.total)]
+        ['ดอกเบี้ยรวมทั้งหมด', money(r.interest)]
       ];
       rows.forEach(([name, value], i) => {
         const ry = y + 290 + i * 58;
@@ -403,7 +400,7 @@
         ctx.fillStyle = '#ffe1f0';
         ctx.textAlign = 'left';
         ctx.fillText(name, cx, ry + 42);
-        ctx.font = (i === rows.length - 1 ? '700 32px ' : '700 28px ') + FONT;
+        ctx.font = '700 28px ' + FONT;
         ctx.fillStyle = '#fff';
         ctx.textAlign = 'right';
         ctx.fillText(value, cr, ry + 42);
@@ -411,7 +408,7 @@
       ctx.textAlign = 'left';
 
       // perks
-      y = 1080;
+      y += cardH + 60;
       ctx.fillStyle = wine;
       ctx.font = '700 22px ' + FONT;
       ctx.fillText('โปรโมชันและของแถม', P, y);

@@ -58,7 +58,6 @@
 .result-rows > div { display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid rgb(255 255 255 / 16%); }
 .result-rows dt { color:#ffe1f0; }
 .result-rows dd { font-weight:700; text-align:right; }
-.result-rows .result-total dd { font-size:1.15rem; }
 .result-actions { display:grid; gap:10px; }
 #top .result-card .button { width:100%; background:#fff; color:var(--wine); border-color:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; }
 #top .result-card .result-export { background:transparent; color:#fff; border-color:rgb(255 255 255 / 45%); }
